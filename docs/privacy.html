@@ -22,7 +22,7 @@
 <main id="main" class="shell docs">
   <header class="docs__head">
     <h1 class="page-title" data-reveal="blur"><span class="w" style="--i:0">Privacy</span></h1>
-    <p class="docs__lede">This site measures how fast your device draws frames and shares the numbers, anonymously, so framebudget's scores and thresholds can be calibrated on real devices instead of one desktop. Other sites that use framebudget and turned its sharing on send the same anonymous reports here too. Nothing in them identifies you, and you can say no.</p>
+    <p class="docs__lede">This site measures how fast your device draws frames and shares the numbers, anonymously, so framebudget's scores and thresholds can be calibrated on real devices instead of one desktop. Other sites that use framebudget and turned its sharing on send the same anonymous reports here too. Nothing in them identifies you, and you can say no. Separately, this site uses <a href="#analytics">Google Analytics</a> to count page views and clicks, which you can turn off too.</p>
     <div class="docs__live panel">
       <p class="panel__label">Your choice in this browser</p>
       <p class="share-control__state" role="status" data-share-state>This browser shares anonymous measurements, unless Global Privacy Control or Save-Data is on.</p>
@@ -41,6 +41,7 @@
         <li><a href="#retention">Storage and retention</a></li>
         <li><a href="#local">On your device</a></li>
         <li><a href="#lab">The lab</a></li>
+        <li><a href="#analytics">Google Analytics</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -92,9 +93,9 @@
         <ul>
           <li>No IP address. Your browser sends it with every request, as it does to any site, but it is not stored.</li>
           <li>No user agent string, only the engine, its major version and the operating system family derived from it.</li>
-          <li>No cookies, no identifiers, no fingerprint, nothing that links one visit to another.</li>
+          <li>No cookies, no identifiers, no fingerprint, nothing in a report that links one visit to another.</li>
           <li>No page addresses, referrers or search terms, no time of day, and not which site a report came from.</li>
-          <li>No analytics or advertising scripts. On this site, the report goes to this site only.</li>
+          <li>No advertising scripts. On this site, the report goes to this site only. <a href="#analytics">Google Analytics</a> is separate from these reports and has its own switch.</li>
         </ul>
       </section>
 
@@ -116,7 +117,7 @@
 
       <section id="local" aria-labelledby="local-title">
         <h2 id="local-title">On your device</h2>
-        <p>framebudget keeps one <code>localStorage</code> entry per site with the cached score and the effects that stuttered, so the next visit starts with the right effects. The site also remembers your sound and sharing choices. None of this leaves your device.</p>
+        <p>framebudget keeps one <code>localStorage</code> entry per site with the cached score and the effects that stuttered, so the next visit starts with the right effects. The site also remembers your sound, sharing and analytics choices (<code>analytics</code> is set to <code>off</code> when you turn Google Analytics off). None of this leaves your device. Google Analytics, when it runs, sets its own cookies, described <a href="#analytics">below</a>.</p>
       </section>
 
       <section id="lab" aria-labelledby="lab-title">
@@ -130,6 +131,23 @@
         <p>Cloudflare Turnstile, a check by Cloudflare that a browser and not a script pressed the button, runs when you press the button, and only on the lab page. Its script comes from <code>challenges.cloudflare.com</code> and is subject to <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>; this site only receives its pass or fail answer.</p>
         <p>Each test gets a random id and a random write key from the server. Both live only in the page's memory and in the record, never in your browser's storage, and the key stops working when the test ends or after 15 minutes. It is erased from the record when the test ends, or by the next daily cleanup. When the test is done, the browser keeps <code>framebudget-lab</code> in <code>localStorage</code> with the calibration version, the version of the test and the day, and no id, so the lab does not offer the test again for the same calibration and test.</p>
         <p>Lab records are kept in the same database and deleted after 400 days. The server accepts a limited number of new tests per day, and stops accepting more until the next day once it is reached.</p>
+      </section>
+
+      <section id="analytics" aria-labelledby="analytics-title">
+        <h2 id="analytics-title">Google Analytics</h2>
+        <p>Apart from framebudget's anonymous measurements, this site uses Google Analytics 4 to learn which pages people read and what they use. It has nothing to do with calibration, and turning one off does not turn off the other.</p>
+        <ul class="docs__list">
+          <li><strong>What it records:</strong> page views (with the page address and the referring page), scrolling, clicks on links and buttons with their text and where on the page they are, and copies of the install commands with the command copied. Google adds what it derives from the request, such as the approximate location and the browser and device type.</li>
+          <li><strong>Cookies:</strong> Google Analytics sets the first-party cookies <code>_ga</code> and <code>_ga_*</code>, which keep a random id for this browser for up to 2 years, so repeat visits can be counted.</li>
+          <li><strong>When it loads:</strong> its script comes from <code>www.googletagmanager.com</code>, only after the page has loaded and gone idle, and sends to Google's servers. It never loads when Global Privacy Control is on, or after you turn it off below.</li>
+          <li><strong>Who handles it:</strong> Google, as described in <a href="https://policies.google.com/privacy">Google's privacy policy</a>. Reports are viewed only as aggregates.</li>
+        </ul>
+        <div class="panel">
+          <p class="panel__label">Google Analytics in this browser</p>
+          <p class="share-control__state" role="status" data-analytics-state>This browser sends page views and clicks to Google Analytics.</p>
+          <p class="share-control__action"><button class="button press" type="button" aria-pressed="false" data-analytics-toggle data-cuelume-toggle>Turn off analytics</button></p>
+        </div>
+        <p>Turning it off stores <code>analytics</code> = <code>off</code> in this browser's <code>localStorage</code> and stops sending at once, through Google's own opt-out switch for this site. Cookies already set stay until they expire or you clear them.</p>
       </section>
 
       <section id="contact" aria-labelledby="contact-title">

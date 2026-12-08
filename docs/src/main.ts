@@ -1,6 +1,7 @@
 import "./tokens.css";
 import "./site.css";
 import "./setup";
+import { mountAnalytics, mountAnalyticsControl } from "./analytics";
 import { mountChart } from "./chart";
 import { mountCodeTabs } from "./code-tabs";
 import { mountDock, mountSoundToggle } from "./dock";
@@ -22,3 +23,5 @@ mountCodeTabs();
 preloadMotion();
 mountShareNote();
 mountShareControl();
+mountAnalytics();
+mountAnalyticsControl();
