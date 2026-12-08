@@ -6,7 +6,7 @@
 // with the first paint or framebudget's benchmarks. It is separate from
 // framebudget's anonymous measurements (share.ts), which have their own switch.
 
-export const GA_MEASUREMENT_ID = "G-FRAMEBUDGET_PLACEHOLDER";
+export const GA_MEASUREMENT_ID = "G-XV7X2VTD41";
 
 const OPT_OUT_KEY = "analytics";
 
