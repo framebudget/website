@@ -4,6 +4,18 @@ Every release of the framebudget website (framebudget.dev), newest first, split 
 
 Website versions are independent of the library's. Until 2026-10-03 the website shipped with the library, from one repository; that history is in the [framebudget CHANGELOG](https://github.com/framebudget/core/blob/main/CHANGELOG.md), up to and including 0.2.1.
 
+## [1.10.0] - 2026-12-08
+
+### Site
+
+#### Features
+
+- **site:** add google analytics (#32) ([6e9e76a](https://github.com/framebudget/website/commit/6e9e76a45e95cd94a31efa8e2b700e178a4adb3d)) ([#32](https://github.com/framebudget/website/pull/32))
+
+### Worker
+
+No changes.
+
 ## [1.9.2] - 2026-10-31
 
 ### Site
